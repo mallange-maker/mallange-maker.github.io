@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>말랑 아카이브</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Gowun+Batang&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 /* VOICE: 장난스럽고 아기자기한 창작자 아카이브, 1990년대 윈도우 감성
    IDEA: 바탕화면 위에 떠 있는 메모장 창 하나가 곧 아카이브
    PICTURE: 회색 베벨 창, 파란 그라데이션 제목 표시줄, 바탕화면 아이콘, 작업 표시줄
-   COLOUR/TYPE: 윈도우 회색 #d4d0c8, 남색 #000080, 바탕 청록 #008080 / Noto Sans KR + Gowun Batang + Courier Prime
+   COLOUR/TYPE: 윈도우 회색 #d4d0c8, 남색 #000080, 바탕 청록 #008080 / Galmuri 픽셀 폰트
    LAYOUT: 가운데 창 하나, 왼쪽 바탕화면 아이콘, 하단 작업 표시줄 */
 :root{color-scheme:light dark;--desk:light-dark(#008080,#14131c);--face:#d4d0c8;--hi:#fff;--sh:#808080;--dk:#404040;--navy:#000080;--ink:#111}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.7 Galmuri11,"Malgun Gothic",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
 .bevel{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px #dfdfdf}
 .sunk{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px #dfdfdf,inset 2px 2px var(--dk)}
@@ -76,16 +74,16 @@ button{font:inherit;color:inherit}
 
 <style>
 .head{text-align:center;padding-bottom:22px;border-bottom:4px dashed #c8c8c8;margin-bottom:26px}
-.eyebrow{font:700 clamp(13px,2.2vw,17px)/1.4 "Courier Prime",monospace;letter-spacing:.18em;color:var(--navy);margin:0}
-h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
-.tag{font:italic clamp(17px,2.6vw,21px)/1.5 "Gowun Batang",serif;color:#555;margin:0;text-wrap:balance}
+.eyebrow{font:700 clamp(13px,2.2vw,17px)/1.4 GalmuriMono11,monospace;letter-spacing:.18em;color:var(--navy);margin:0}
+h1{font:700 clamp(32px,7vw,52px)/1.1 Galmuri14,Galmuri11,sans-serif;margin:14px 0 12px}
+.tag{font:clamp(15px,2.4vw,18px)/1.6 Galmuri11,sans-serif;color:#555;margin:0;text-wrap:balance}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 -2px;position:relative;z-index:1}
 .tab{border:0;padding:8px 16px 6px;cursor:pointer;font-size:15px;background:var(--face);box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh)}
 .tab[aria-selected=true]{font-weight:700;padding-bottom:9px;margin-top:-3px;background:#fff;box-shadow:inset 1px 1px #ccc,inset -1px 0 var(--dk)}
 .panel{border:2px solid #9a9a9a;padding:18px clamp(12px,3vw,24px)}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .tools label{font-size:14px;color:#444}
-.tools input,.tools select{font:16px "Noto Sans KR",sans-serif;padding:6px 8px;border:0;background:#fff;min-height:40px}
+.tools input,.tools select{font:16px Galmuri11,sans-serif;padding:6px 8px;border:0;background:#fff;min-height:40px}
 .tools input{flex:1 1 200px}
 .cnt{font-size:13px;color:#666;margin-left:auto}
 </style>
@@ -108,57 +106,62 @@ h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:14px 0 12px;letter-spa
 .list li+li{border-top:1px dotted #aaa}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:12px 6px;cursor:pointer}
 .row:hover,.row:focus-visible{background:#e8ecff;outline:1px dotted var(--navy)}
-.row .n{font:700 14px "Courier Prime",monospace;color:#888}
+.row .n{font:700 14px GalmuriMono11,monospace;color:#888}
 .row .tt{font-weight:700;overflow-wrap:anywhere}
 .row .d{font-size:13px;color:#777;white-space:nowrap}
 .row .w{grid-column:2/4;font-size:14px;color:#555}
-.chip{display:inline-block;font-size:12px;padding:0 6px;margin-right:6px;background:#ffffcc;border:1px solid #999;color:#333;font-weight:400}
 .empty{padding:28px 8px;text-align:center;color:#666}
 .note{font-size:13px;color:#888;margin:16px 0 0}
-.post h2{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:6px 0 4px}
+.post h2{font-family:Galmuri14,Galmuri11,sans-serif;font-size:clamp(22px,4vw,28px);line-height:1.3;margin:6px 0 4px}
 .meta{font-size:14px;color:#666;margin:0 0 18px}
 .back{border:0;padding:8px 14px;cursor:pointer;font-size:15px;min-height:40px}
 .body p{margin:0 0 1em}
 .q{background:#f3f3f3;border-left:4px solid var(--navy);padding:10px 14px;margin:0 0 16px;font-weight:700}
-.body em{font-family:"Gowun Batang",serif;color:#444}
+.body em{font-style:normal;color:#555}
 .log{display:flex;flex-direction:column;gap:12px;margin:8px 0 18px}
 .msg{max-width:84%;padding:10px 14px;border:1px solid #000}
 .msg b{display:block;font-size:13px;margin-bottom:2px}
 .msg.c{align-self:flex-start;background:#fff8d6}
 .msg.u{align-self:flex-end;background:#dbe9ff}
-.msg.n{align-self:center;max-width:100%;border:0;background:none;font:italic 15px "Gowun Batang",serif;color:#555;text-align:center}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
-.shot{display:flex;flex-direction:column;padding:0;border:2px solid #000;background:#fff;box-shadow:4px 4px 0 #000080;cursor:pointer;text-align:left;overflow:hidden}
-.shot:hover,.shot:focus-visible{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #000080;outline:0}
-.shot img,.noimg{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#eee;color:#888;font-size:13px}
-.cap{display:flex;flex-direction:column;padding:8px 10px;border-top:2px solid #000;font-size:14px;line-height:1.35}
-.cap small{color:#666;font-size:12px}
-.big{margin:0 0 16px;border:2px solid #000;background:#111}.big img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.ask{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;background:#ffffcc;border:2px solid #000;box-shadow:4px 4px 0 #000080;color:#000;text-decoration:none}
-.ask span:first-child{display:flex;flex-direction:column}.ask small{font-size:13px;color:#555}
-.ab{padding:8px 14px;font-weight:700;white-space:nowrap}
-.ask:hover .ab,.ask:focus-visible .ab{background:#000080;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;text-align:left;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000080;padding:10px;cursor:pointer;position:relative}
-.card:hover,.card:focus-visible{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #000080;outline:0}
-.thumb{width:72px;height:72px;display:grid;place-items:center;font:700 32px "Noto Sans KR";border:2px solid #000;position:relative}
-.r19{position:absolute;top:-8px;right:-8px;background:#e0245e;color:#fff;font:700 11px/1 "Noto Sans KR";font-style:normal;padding:4px 5px;border:1px solid #000}
-.cb{display:flex;flex-direction:column;gap:3px;padding-right:40px}
-.ct{font-weight:700;font-size:16px;line-height:1.35}
-.cl{font:15px/1.5 "Gowun Batang",serif;color:#444;margin:0}
-.cm{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
-.pl{display:inline-block;font-size:12px;padding:0 6px;background:#e9e3ff;border:1px solid #8a7fd1;color:#3b2f8f;margin-right:6px}
-.ch{position:absolute;right:10px;top:10px;font:700 12px "Courier Prime",monospace;color:#000080}
+.msg.n{align-self:center;max-width:100%;border:0;background:none;font:15px Galmuri11,sans-serif;color:#555;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card,.shot{display:flex;flex-direction:column;padding:3px;border:0;cursor:pointer;text-align:left;color:#000}
+.cbar{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 5px;background:linear-gradient(90deg,#808080,#b5b5b5);color:#e0e0e0;font-weight:700;font-size:14px;line-height:1.3}
+.cbar svg{flex:none;width:16px;height:16px}
+.card:hover .cbar,.card:focus-visible .cbar,.shot:hover .cbar,.shot:focus-visible .cbar,.ask .cbar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
+.card:focus-visible,.shot:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.ct{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx{flex:none;width:18px;height:16px;display:grid;place-items:center;color:#000;font-size:12px;line-height:1}
+.cbody{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 8px;align-items:start}
+.thumb,.hero{display:grid;place-items:center;padding:4px}
+.thumb{width:64px;height:64px}
+.thumb span,.hero span{width:100%;height:100%;display:grid;place-items:center;background:var(--tc,#fff);font:700 28px Galmuri11;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
+.cb{display:flex;flex-direction:column;gap:6px}
+.cl{font:15px/1.5 Galmuri11,sans-serif;color:#222;margin:0}
+.cm{display:flex;flex-wrap:wrap;gap:4px}
+.chip,.pl{display:inline-block;font-size:12px;line-height:1.5;padding:1px 7px;margin-right:4px;color:#000;font-weight:400}
+.chip{background:#fff;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
+.pl{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi)}
+.r19{display:inline-block;font:700 12px/1.5 Galmuri11;padding:1px 6px;margin-right:4px;background:#c00;color:#fff;box-shadow:inset -1px -1px #600,inset 1px 1px #f66}
+.cst{display:flex;gap:3px;margin-top:auto;font-size:12px;color:#222}
+.cst span{padding:1px 6px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cst span:last-child{flex:none}
 .wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:10px}
-.hero{width:120px;height:120px;display:grid;place-items:center;font:700 54px "Noto Sans KR";border:2px solid #000;box-shadow:4px 4px 0 #000080}
-.post h3{font-size:16px;margin:22px 0 8px;padding:2px 8px;background:#000080;color:#fff;display:inline-block}
-.cast{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.cast li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-bottom:1px dotted #aaa;padding-bottom:8px}
-.sb{background:#111;color:#9fef00;font:14px/1.6 "Courier Prime","Noto Sans KR",monospace;padding:10px 12px;margin:0}
-.cmd{display:inline-block;background:#ffffcc;border:1px solid #999;padding:1px 8px;margin:0 4px 6px 0;font-size:14px}
+.hero{width:120px;height:120px}.hero span{font-size:52px}
+.post h3{font-size:15px;margin:22px 0 8px;padding:3px 10px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;display:block}
+.cast{list-style:none;margin:0;padding:8px 10px;display:grid;gap:8px;background:#fff;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk)}
+.cast li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-bottom:1px dotted #aaa;padding-bottom:8px}.cast li:last-child{border:0;padding-bottom:0}
 a.go{display:inline-block;color:#000;text-decoration:none;font-weight:700}
-@media(max-width:600px){.wk{grid-template-columns:80px minmax(0,1fr)}.hero{width:80px;height:80px;font-size:36px}.cast li{grid-template-columns:1fr;gap:0}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.simg{display:block;margin:6px;background:#fff;padding:2px}
+.simg img,.noimg{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;color:#888;font-size:13px}
+.big{margin:0 0 16px;padding:3px;background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh)}.big img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000}
+@media(max-width:600px){.wk{grid-template-columns:84px minmax(0,1fr)}.hero{width:84px;height:84px}.hero span{font-size:36px}.cast li{grid-template-columns:1fr;gap:0}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.ask{display:block;margin:0 0 16px;padding:3px;color:#000;text-decoration:none;max-width:560px}
+.abody{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 10px;font-size:15px}
+.abody svg{flex:none;width:34px;height:34px}.abody>span:nth-child(2){flex:1 1 200px}
+.ab{padding:7px 16px;white-space:nowrap;margin-left:auto}
+.ask:hover .ab,.ask:focus-visible .ab{outline:1px dotted #000;outline-offset:-5px}
 </style>
 
 <style>
@@ -228,10 +231,10 @@ function list(){
  const body=!loaded?`<p class="empty">불러오는 중…</p>`
   :!b.posts.length?`<p class="empty">아직 올라온 글이 없어요.<br>첫 글을 기다리는 중이에요 🫧</p>`
   :!items.length?`<p class="empty">찾는 글이 없어요. 검색어를 바꿔 보세요.</p>`
-  :b.works?`<div class="grid">${items.map(({p,i})=>`<button class="card" data-post="${i}"><span class="thumb" style="background:${p.c}">${esc([...p.t][0]||'')}${p.r?'<i class="r19">19</i>':''}</span><span class="cb"><span class="ct">${esc(p.t)}</span><span class="cl">${esc(p.line)}</span><span class="cm">${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</span></span><span class="ch">CH ${String(p.chars.length).padStart(2,'0')}</span></button>`).join('')}</div>`
-  :b.gallery?`<div class="gal">${items.map(({p,i})=>`<button class="shot" data-post="${i}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy">`:'<span class="noimg">이미지 없음</span>'}<span class="cap"><b>${esc(p.t)}</b>${p.w?`<small>${esc(p.w)}</small>`:''}</span></button>`).join('')}</div>`
+  :b.works?`<div class="grid">${items.map(({p,i})=>`<button class="card bevel" data-post="${i}"><span class="cbar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="10" fill="#fff" stroke="#000"/><path d="M4 12l-1 3 4-3" fill="#fff" stroke="#000"/><path d="M4 5h8M4 8h5" stroke="#000080"/></svg><span class="ct">${esc(p.t)}</span><span class="cx bevel" aria-hidden="true">×</span></span><span class="cbody"><span class="thumb bevel" style="--tc:${p.c}"><span>${esc([...p.t][0]||'')}</span></span><span class="cb"><span class="cl">${esc(p.line)}</span><span class="cm">${p.r?'<span class="r19">19</span>':''}${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</span></span></span><span class="cst"><span class="sunk">${esc(p.w||'작품')}</span><span class="sunk">등장인물 ${p.chars.length}명</span></span></button>`).join('')}</div>`
+  :b.gallery?`<div class="gal">${items.map(({p,i})=>`<button class="shot bevel" data-post="${i}"><span class="cbar"><span class="ct">${esc(p.t)}</span></span><span class="simg sunk">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy">`:'<span class="noimg">이미지 없음</span>'}</span><span class="cst"><span class="sunk">${esc(p.w||'B컷')}</span><span class="sunk">${esc(p.d)}</span></span></button>`).join('')}</div>`
   :`<ul class="list">${items.map(({p,i})=>`<li><button class="row" data-post="${i}"><span class="n">Q-${num(b,i)}</span><span class="tt">${esc(p.t)}</span><span class="d">${esc(p.d)}</span>${p.w?`<span class="w"><span class="chip">${esc(p.w)}</span></span>`:''}</button></li>`).join('')}</ul>`;
- $('#panel').innerHTML=`<p style="margin:0 0 12px;color:#444">${esc(b.desc)}</p>${b.ask?`<a class="ask" href="${esc(b.ask)}" target="_blank" rel="noopener"><span><b>스핀스핀 질문함</b><small>로그인 없이 익명으로 질문할 수 있어요</small></span><span class="bevel ab">질문하러 가기 ↗</span></a>`:''}
+ $('#panel').innerHTML=`<p style="margin:0 0 12px;color:#444">${esc(b.desc)}</p>${b.ask?`<a class="ask bevel" href="${esc(b.ask)}" target="_blank" rel="noopener"><span class="cbar"><span class="ct">스핀스핀 질문함</span><span class="cx bevel" aria-hidden="true">?</span></span><span class="abody"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#1e5bd8" stroke="#000"/><text x="17" y="24" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">?</text></svg><span>궁금한 게 있으면 로그인 없이 익명으로 질문해 주세요.</span><span class="bevel ab">질문하러 가기...</span></span></a>`:''}
  <div class="tools"><label for="q">찾기:</label><input id="q" class="sunk" type="search" placeholder="제목, 작품명" value="${esc(query)}">
  <select id="wk" class="sunk" aria-label="작품 고르기"><option value="">전체 작품</option>${works.map(w=>`<option${w===work?' selected':''}>${esc(w)}</option>`).join('')}</select>
  <span class="cnt">${items.length}개</span></div>${body}`;
@@ -246,9 +249,9 @@ function post(i){
  const b=BOARDS.find(x=>x.id===cur),p=b.posts[i];if(!p)return list();
  let head,body;
  if(b.works){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(b.name)}</p>`;
-  body=`<div class="wk"><div class="hero" style="background:${p.c}">${esc([...p.t][0]||'')}</div><div>
+  body=`<div class="wk"><div class="hero bevel" style="--tc:${p.c}"><span>${esc([...p.t][0]||'')}</span></div><div>
   <p class="cl" style="font-size:17px">${esc(p.line)}</p>
-  <p>${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.r?'<span class="chip">19금</span>':''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</p></div></div>
+  <p>${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.r?'<span class="r19">19</span>':''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</p></div></div>
   ${p.chars.length?`<h3>등장인물</h3><ul class="cast">${p.chars.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
   <p style="margin-top:22px"><a class="back bevel go" href="${esc(p.link)}" target="_blank" rel="noopener">플레이툰에서 대화하기 ↗</a></p>`}
  else if(b.gallery){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(p.d)}</p>`;
