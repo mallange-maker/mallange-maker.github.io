@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말랑 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Gowun+Batang&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 장난스럽고 아기자기한 창작자 아카이브, 1990년대 윈도우 감성
+   IDEA: 바탕화면 위에 떠 있는 메모장 창 하나가 곧 아카이브
+   PICTURE: 회색 베벨 창, 파란 그라데이션 제목 표시줄, 바탕화면 아이콘, 작업 표시줄
+   COLOUR/TYPE: 윈도우 회색 #d4d0c8, 남색 #000080, 바탕 청록 #008080 / Noto Sans KR + Gowun Batang + Courier Prime
+   LAYOUT: 가운데 창 하나, 왼쪽 바탕화면 아이콘, 하단 작업 표시줄 */
+:root{color-scheme:light dark;--desk:light-dark(#008080,#14131c);--face:#d4d0c8;--hi:#fff;--sh:#808080;--dk:#404040;--navy:#000080;--ink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.bevel{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px #dfdfdf}
+.sunk{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px #dfdfdf,inset 2px 2px var(--dk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{min-height:calc(100% - 44px);display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:20px max(3vw,12px) 64px}
+.icons{display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.ico{background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:6px 2px;color:#fff;font-size:13px;line-height:1.3;text-align:center}
+.ico svg{width:40px;height:40px}
+.ico span{padding:1px 3px}
+.ico:focus-visible span,.ico.on span{background:var(--navy);outline:1px dotted #fff}
+@media(max-width:600px){.desk{grid-template-columns:1fr;padding:12px 8px 60px}.icons{flex-direction:row;justify-content:space-around;gap:4px;padding:0}}
+</style>
+<div class="desk">
+  <nav class="icons" aria-label="게시판 바로가기">
+    <button class="ico" data-go="spin"><svg viewBox="0 0 40 40"><rect x="7" y="4" width="24" height="31" fill="#fff" stroke="#000"/><path d="M25 4v7h6" fill="#ddd" stroke="#000"/><path d="M11 15h15M11 20h15M11 25h10" stroke="#000080" stroke-width="2"/><circle cx="31" cy="31" r="7" fill="#ffe14d" stroke="#000"/><text x="31" y="35" font-size="10" text-anchor="middle" font-weight="700">?</text></svg><span>스핀 답변</span></button>
+    <button class="ico" data-go="bcut"><svg viewBox="0 0 40 40"><path d="M3 10h13l3 4h18v21H3z" fill="#f4d35e" stroke="#000"/><path d="M3 16h34v19H3z" fill="#ffe680" stroke="#000"/><path d="M14 22l12 8M14 30l12-8" stroke="#c0392b" stroke-width="2"/></svg><span>B컷 모음</span></button>
+    <button class="ico" data-go="chat"><svg viewBox="0 0 40 40"><rect x="3" y="5" width="26" height="18" rx="2" fill="#fff" stroke="#000"/><path d="M8 23l-1 6 7-6" fill="#fff" stroke="#000"/><rect x="13" y="16" width="24" height="16" rx="2" fill="#bde0fe" stroke="#000"/><path d="M8 11h16M8 16h9M18 22h14M18 26h10" stroke="#000080" stroke-width="1.6"/></svg><span>채팅 모음</span></button>
+  </nav>
+
+<style>
+.win{max-width:900px;width:100%;margin:0 auto;padding:4px;display:flex;flex-direction:column}
+.win.max{max-width:none}
+.win.min{display:none}
+.bar{display:flex;align-items:center;gap:8px;padding:5px 6px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;font-size:17px;line-height:1.3}
+.bar .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar svg{flex:none;width:20px;height:20px}
+.wb{width:30px;height:27px;border:0;cursor:pointer;display:grid;place-items:center;font-size:14px;font-weight:700;color:#000;flex:none}
+.wb:active{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi)}
+.menu{display:flex;gap:2px;padding:4px 4px 6px;font-size:15px;flex-wrap:wrap}
+.menu button{background:none;border:0;padding:3px 10px;cursor:pointer}
+.menu button:hover,.menu button:focus-visible{background:var(--navy);color:#fff;outline:0}
+.menu u{text-underline-offset:3px}
+.paper{background:#fff;margin:0 2px 2px;padding:clamp(20px,4vw,48px) clamp(16px,5vw,56px) 40px;min-height:60vh}
+.status{display:flex;gap:4px;padding:3px 2px 0;font-size:13px;color:#222}
+.status div{padding:2px 8px;flex:1}.status div:last-child{flex:none}
+</style>
+  <main class="win bevel" id="win">
+    <div class="bar">
+      <svg viewBox="0 0 20 20"><path d="M3 1h10l4 4v14H3z" fill="#fff" stroke="#666"/><path d="M13 1v4h4" fill="#ccc" stroke="#666"/><path d="M6 9h8M6 12h8M6 15h5" stroke="#999"/></svg>
+      <span class="t" id="wtitle">@mallange 말랑 아카이브 - 메모장</span>
+      <button class="wb bevel" id="bMin" aria-label="최소화">_</button>
+      <button class="wb bevel" id="bMax" aria-label="최대화">□</button>
+      <button class="wb bevel" id="bClose" aria-label="닫기">×</button>
+    </div>
+    <div class="menu" role="menubar">
+      <button data-m="file"><u>F</u>ile</button>
+      <button data-m="edit"><u>E</u>dit</button>
+      <button data-m="search"><u>S</u>earch</button>
+      <button data-m="help"><u>H</u>elp</button>
+    </div>
+
+<style>
+.head{text-align:center;padding-bottom:22px;border-bottom:4px dashed #c8c8c8;margin-bottom:26px}
+.eyebrow{font:700 clamp(13px,2.2vw,17px)/1.4 "Courier Prime",monospace;letter-spacing:.18em;color:var(--navy);margin:0}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
+.tag{font:italic clamp(17px,2.6vw,21px)/1.5 "Gowun Batang",serif;color:#555;margin:0;text-wrap:balance}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 -2px;position:relative;z-index:1}
+.tab{border:0;padding:8px 16px 6px;cursor:pointer;font-size:15px;background:var(--face);box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh)}
+.tab[aria-selected=true]{font-weight:700;padding-bottom:9px;margin-top:-3px;background:#fff;box-shadow:inset 1px 1px #ccc,inset -1px 0 var(--dk)}
+.panel{border:2px solid #9a9a9a;padding:18px clamp(12px,3vw,24px)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools label{font-size:14px;color:#444}
+.tools input,.tools select{font:16px "Noto Sans KR",sans-serif;padding:6px 8px;border:0;background:#fff;min-height:40px}
+.tools input{flex:1 1 200px}
+.cnt{font-size:13px;color:#666;margin-left:auto}
+</style>
+    <article class="paper sunk" id="paper">
+      <header class="head">
+        <p class="eyebrow">[MALLANGE CHARACTER ARCHIVE]</p>
+        <h1>말랑 아카이브</h1>
+        <p class="tag">"내가 먹고 싶은 걸 만듭니다." — 스핀 답변, B컷, 채팅 아카이브.</p>
+      </header>
+
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <section class="panel" id="panel"></section>
+    </article>
+    <div class="status"><div class="sunk" id="st1">준비</div><div class="sunk" id="st2">UTF-8</div></div>
+  </main>
+</div>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.list li+li{border-top:1px dotted #aaa}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:12px 6px;cursor:pointer}
+.row:hover,.row:focus-visible{background:#e8ecff;outline:1px dotted var(--navy)}
+.row .n{font:700 14px "Courier Prime",monospace;color:#888}
+.row .tt{font-weight:700;overflow-wrap:anywhere}
+.row .d{font-size:13px;color:#777;white-space:nowrap}
+.row .w{grid-column:2/4;font-size:14px;color:#555}
+.chip{display:inline-block;font-size:12px;padding:0 6px;margin-right:6px;background:#ffffcc;border:1px solid #999;color:#333;font-weight:400}
+.empty{padding:28px 8px;text-align:center;color:#666}
+.note{font-size:13px;color:#888;margin:16px 0 0}
+.post h2{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:6px 0 4px}
+.meta{font-size:14px;color:#666;margin:0 0 18px}
+.back{border:0;padding:8px 14px;cursor:pointer;font-size:15px;min-height:40px}
+.body p{margin:0 0 1em}
+.q{background:#f3f3f3;border-left:4px solid var(--navy);padding:10px 14px;margin:0 0 16px;font-weight:700}
+.body em{font-family:"Gowun Batang",serif;color:#444}
+.log{display:flex;flex-direction:column;gap:12px;margin:8px 0 18px}
+.msg{max-width:84%;padding:10px 14px;border:1px solid #000}
+.msg b{display:block;font-size:13px;margin-bottom:2px}
+.msg.c{align-self:flex-start;background:#fff8d6}
+.msg.u{align-self:flex-end;background:#dbe9ff}
+.msg.n{align-self:center;max-width:100%;border:0;background:none;font:italic 15px "Gowun Batang",serif;color:#555;text-align:center}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.shot{display:flex;flex-direction:column;padding:0;border:2px solid #000;background:#fff;box-shadow:4px 4px 0 #000080;cursor:pointer;text-align:left;overflow:hidden}
+.shot:hover,.shot:focus-visible{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #000080;outline:0}
+.shot img,.noimg{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#eee;color:#888;font-size:13px}
+.cap{display:flex;flex-direction:column;padding:8px 10px;border-top:2px solid #000;font-size:14px;line-height:1.35}
+.cap small{color:#666;font-size:12px}
+.big{margin:0 0 16px;border:2px solid #000;background:#111}.big img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;background:#ffffcc;border:2px solid #000;box-shadow:4px 4px 0 #000080;color:#000;text-decoration:none}
+.ask span:first-child{display:flex;flex-direction:column}.ask small{font-size:13px;color:#555}
+.ab{padding:8px 14px;font-weight:700;white-space:nowrap}
+.ask:hover .ab,.ask:focus-visible .ab{background:#000080;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;text-align:left;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000080;padding:10px;cursor:pointer;position:relative}
+.card:hover,.card:focus-visible{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #000080;outline:0}
+.thumb{width:72px;height:72px;display:grid;place-items:center;font:700 32px "Noto Sans KR";border:2px solid #000;position:relative}
+.r19{position:absolute;top:-8px;right:-8px;background:#e0245e;color:#fff;font:700 11px/1 "Noto Sans KR";font-style:normal;padding:4px 5px;border:1px solid #000}
+.cb{display:flex;flex-direction:column;gap:3px;padding-right:40px}
+.ct{font-weight:700;font-size:16px;line-height:1.35}
+.cl{font:15px/1.5 "Gowun Batang",serif;color:#444;margin:0}
+.cm{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+.pl{display:inline-block;font-size:12px;padding:0 6px;background:#e9e3ff;border:1px solid #8a7fd1;color:#3b2f8f;margin-right:6px}
+.ch{position:absolute;right:10px;top:10px;font:700 12px "Courier Prime",monospace;color:#000080}
+.wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:10px}
+.hero{width:120px;height:120px;display:grid;place-items:center;font:700 54px "Noto Sans KR";border:2px solid #000;box-shadow:4px 4px 0 #000080}
+.post h3{font-size:16px;margin:22px 0 8px;padding:2px 8px;background:#000080;color:#fff;display:inline-block}
+.cast{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cast li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-bottom:1px dotted #aaa;padding-bottom:8px}
+.sb{background:#111;color:#9fef00;font:14px/1.6 "Courier Prime","Noto Sans KR",monospace;padding:10px 12px;margin:0}
+.cmd{display:inline-block;background:#ffffcc;border:1px solid #999;padding:1px 8px;margin:0 4px 6px 0;font-size:14px}
+a.go{display:inline-block;color:#000;text-decoration:none;font-weight:700}
+@media(max-width:600px){.wk{grid-template-columns:80px minmax(0,1fr)}.hero{width:80px;height:80px;font-size:36px}.cast li{grid-template-columns:1fr;gap:0}}
+</style>
+
+<style>
+.task{position:fixed;inset:auto 0 0 0;height:44px;display:flex;align-items:center;gap:6px;padding:4px;z-index:5}
+.start{border:0;display:flex;align-items:center;gap:6px;padding:4px 10px;height:34px;font-weight:700;cursor:pointer}
+.start svg{width:20px;height:20px}
+.tbtn{border:0;height:34px;padding:0 10px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-size:14px;flex:0 1 auto}
+.tbtn.on{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi);background:#e6e3dc;font-weight:700}
+.clock{margin-left:auto;padding:0 12px;height:32px;display:flex;align-items:center;font-size:14px;white-space:nowrap}
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgb(0 0 0/.25);z-index:9;padding:16px}
+.dlg.open{display:grid}
+.dlg .box{width:min(400px,100%);padding:4px}
+.dlg .in{display:flex;gap:14px;padding:18px 14px;align-items:flex-start;font-size:15px}
+.dlg .in svg{flex:none;width:34px;height:34px}
+.dlg .ok{display:flex;justify-content:center;gap:8px;padding:0 0 12px}
+.dlg .ok button{border:0;min-width:88px;min-height:36px;cursor:pointer}
+button:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+</style>
+<div class="task bevel">
+  <button class="start bevel" id="startBtn"><svg viewBox="0 0 20 20"><path d="M2 3l7-1v7H2z" fill="#e74c3c"/><path d="M10 2l8-1v8h-8z" fill="#2ecc71"/><path d="M2 10h7v7l-7-1z" fill="#3498db"/><path d="M10 10h8v8l-8-1z" fill="#f1c40f"/></svg>시작</button>
+  <button class="tbtn on" id="tbWin">📝 말랑 아카이브 - 메모장</button>
+  <div class="clock sunk" id="clock"></div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box bevel">
+    <div class="bar"><span class="t" id="dlgT">메모장</span></div>
+    <div class="in"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#1e5bd8" stroke="#000"/><text x="17" y="24" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">i</text></svg><div id="dlgB"></div></div>
+    <div class="ok" id="dlgK"></div>
+  </div>
+</div>
+
+<script>
+{
+/* 글 데이터는 data/ 폴더의 JSON 파일에서 불러와요 (관리자 페이지에서 수정) */
+const BOARDS=[
+ {id:'spin',name:'스핀 답변',file:'SPIN_ANSWERS.TXT',desc:'스핀 주신 내용들을 답변 드립니다.',ask:'https://spin-spin.com/mallange',src:'data/spin.json',posts:[]},
+ {id:'bcut',name:'B컷 모음',file:'B_CUTS.TXT',desc:'짤을 아카이브 해놓습니다!',src:'data/bcut.json',gallery:true,posts:[]},
+ {id:'chat',name:'채팅 모음',file:'WORKS.TXT',desc:'현재 이용할 수 있는 채팅들',src:'data/works.json',works:true,posts:[]}
+];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras=t=>String(t??'').split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
+const safeUrl=u=>/^(https:\/\/|\/?images\/)/.test(String(u||''))?String(u):'';
+const safeColor=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#eeeeee';
+let cur='spin',query='',work='',loaded=false;
+
+function norm(b,r){
+ if(b.works){const chars=String(r.characters||'').split('\n').filter(x=>x.trim()).map(x=>{const k=x.indexOf('|');return k<0?[x.trim(),'']:[x.slice(0,k).trim(),x.slice(k+1).trim()]});
+  return {t:r.title||'',w:r.kind||'',line:r.line||'',g:r.genre||'',r:String(r.rating||'').includes('19'),c:safeColor(r.color),plat:String(r.platforms||'').split(',').map(x=>x.trim()).filter(Boolean),link:safeUrl(r.link)||'https://www.plaitoon.com/mallange',chars,d:''}}
+ if(b.gallery)return {t:r.title||'',w:r.work||'',d:String(r.date||'').slice(0,10).replaceAll('-','.'),img:safeUrl(r.image),note:r.note||''};
+ return {t:r.question||'',w:r.work||'',d:String(r.date||'').slice(0,10).replaceAll('-','.'),a:r.answer||''};
+}
+async function load(){
+ await Promise.all(BOARDS.map(async b=>{try{const r=await fetch(b.src,{cache:'no-store'});const j=await r.json();let arr=(Array.isArray(j)?j:[]).map(x=>norm(b,x));if(!b.works)arr.sort((x,y)=>y.d.localeCompare(x.d));b.posts=arr}catch(e){b.posts=[]}}));
+ loaded=true;route();
+}
+
+function tabsHTML(){return BOARDS.map(b=>`<button class="tab" role="tab" aria-selected="${b.id===cur}" data-go="${b.id}">${esc(b.name)} (${b.posts.length})</button>`).join('')}
+function setTitle(f){$('#wtitle').textContent=`@mallange 말랑 아카이브 - ${f} - 메모장`}
+const num=(b,i)=>String(b.posts.length-i).padStart(4,'0');
+
+function list(){
+ const b=BOARDS.find(x=>x.id===cur);
+ const works=[...new Set(b.posts.map(p=>p.w).filter(Boolean))];
+ const items=b.posts.map((p,i)=>({p,i})).filter(({p})=>(!work||p.w===work)&&(!query||(p.t+p.w+(p.line||'')+(p.a||'')+(p.note||'')).toLowerCase().includes(query.toLowerCase())));
+ const body=!loaded?`<p class="empty">불러오는 중…</p>`
+  :!b.posts.length?`<p class="empty">아직 올라온 글이 없어요.<br>첫 글을 기다리는 중이에요 🫧</p>`
+  :!items.length?`<p class="empty">찾는 글이 없어요. 검색어를 바꿔 보세요.</p>`
+  :b.works?`<div class="grid">${items.map(({p,i})=>`<button class="card" data-post="${i}"><span class="thumb" style="background:${p.c}">${esc([...p.t][0]||'')}${p.r?'<i class="r19">19</i>':''}</span><span class="cb"><span class="ct">${esc(p.t)}</span><span class="cl">${esc(p.line)}</span><span class="cm">${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</span></span><span class="ch">CH ${String(p.chars.length).padStart(2,'0')}</span></button>`).join('')}</div>`
+  :b.gallery?`<div class="gal">${items.map(({p,i})=>`<button class="shot" data-post="${i}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy">`:'<span class="noimg">이미지 없음</span>'}<span class="cap"><b>${esc(p.t)}</b>${p.w?`<small>${esc(p.w)}</small>`:''}</span></button>`).join('')}</div>`
+  :`<ul class="list">${items.map(({p,i})=>`<li><button class="row" data-post="${i}"><span class="n">Q-${num(b,i)}</span><span class="tt">${esc(p.t)}</span><span class="d">${esc(p.d)}</span>${p.w?`<span class="w"><span class="chip">${esc(p.w)}</span></span>`:''}</button></li>`).join('')}</ul>`;
+ $('#panel').innerHTML=`<p style="margin:0 0 12px;color:#444">${esc(b.desc)}</p>${b.ask?`<a class="ask" href="${esc(b.ask)}" target="_blank" rel="noopener"><span><b>스핀스핀 질문함</b><small>로그인 없이 익명으로 질문할 수 있어요</small></span><span class="bevel ab">질문하러 가기 ↗</span></a>`:''}
+ <div class="tools"><label for="q">찾기:</label><input id="q" class="sunk" type="search" placeholder="제목, 작품명" value="${esc(query)}">
+ <select id="wk" class="sunk" aria-label="작품 고르기"><option value="">전체 작품</option>${works.map(w=>`<option${w===work?' selected':''}>${esc(w)}</option>`).join('')}</select>
+ <span class="cnt">${items.length}개</span></div>${body}`;
+ $('#tabs').innerHTML=tabsHTML();setTitle(b.file);
+ $('#st1').textContent=`${b.name} — 글 ${b.posts.length}개`;
+ document.querySelectorAll('.ico').forEach(e=>e.classList.toggle('on',e.dataset.go===cur));
+ const q=$('#q');q.oninput=()=>{query=q.value;const pos=q.selectionStart;list();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)};
+ $('#wk').onchange=e=>{work=e.target.value;list()};
+}
+
+function post(i){
+ const b=BOARDS.find(x=>x.id===cur),p=b.posts[i];if(!p)return list();
+ let head,body;
+ if(b.works){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(b.name)}</p>`;
+  body=`<div class="wk"><div class="hero" style="background:${p.c}">${esc([...p.t][0]||'')}</div><div>
+  <p class="cl" style="font-size:17px">${esc(p.line)}</p>
+  <p>${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.r?'<span class="chip">19금</span>':''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</p></div></div>
+  ${p.chars.length?`<h3>등장인물</h3><ul class="cast">${p.chars.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
+  <p style="margin-top:22px"><a class="back bevel go" href="${esc(p.link)}" target="_blank" rel="noopener">플레이툰에서 대화하기 ↗</a></p>`}
+ else if(b.gallery){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(p.d)}</p>`;
+  body=`${p.img?`<figure class="big"><img src="${esc(p.img)}" alt="${esc(p.t)}"></figure>`:''}<div class="body">${paras(p.note)}</div>`}
+ else{head=`<p class="meta" style="margin:10px 0 0">Q-${num(b,i)} · ${esc(p.d)}</p><p class="q">Q. ${esc(p.t)}</p>${p.w?`<p class="meta"><span class="chip">${esc(p.w)}</span></p>`:''}`;
+  body=`<div class="body">${paras(p.a)}</div>`}
+ $('#panel').innerHTML=`<button class="back bevel" id="back">← 목록으로</button>
+ <div class="post">${head}${body}</div>
+ <div class="acts"><button class="back bevel" id="prev"${i>=b.posts.length-1?' disabled':''}>◀ 이전 글</button><button class="back bevel" id="next"${i<=0?' disabled':''}>다음 글 ▶</button>${b.gallery?'':'<button class="back bevel" id="cp">텍스트 복사</button>'}</div>`;
+ setTitle(`${b.file.replace('.TXT','')}_${num(b,i)}.TXT`);
+ $('#back').onclick=()=>go(cur);$('#prev').onclick=()=>go(`${cur}-${i+1}`);$('#next').onclick=()=>go(`${cur}-${i-1}`);
+ const cp=$('#cp');if(cp)cp.onclick=async()=>{const t=$('.post').innerText;try{await navigator.clipboard.writeText(t);$('#st1').textContent='클립보드에 복사했어요.'}catch(e){$('#st1').textContent='복사가 막혀 있어요. 직접 드래그해서 복사해 주세요.'}};
+ $('#paper').scrollIntoView({block:'start'});
+}
+
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function route(){
+ const h=location.hash.slice(1),m=h.match(/^(spin|bcut|chat)(?:-(\d+))?$/);
+ const nb=m?m[1]:'spin';if(nb!==cur){cur=nb;query='';work=''}
+ m&&m[2]!==undefined?post(+m[2]):list();
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){showWin();go(g.dataset.go);return}const p=e.target.closest('[data-post]');if(p)go(`${cur}-${p.dataset.post}`)});
+addEventListener('hashchange',route);
+
+/* 창 버튼 */
+const win=$('#win'),tb=$('#tbWin');
+function showWin(){win.classList.remove('min');tb.classList.add('on')}
+$('#bMin').onclick=()=>{win.classList.add('min');tb.classList.remove('on')};
+tb.onclick=()=>win.classList.contains('min')?showWin():$('#bMin').click();
+$('#bMax').onclick=()=>win.classList.toggle('max');
+
+/* 대화상자 */
+function dialog(msg,btns){$('#dlgB').innerHTML=msg;$('#dlgK').innerHTML=btns.map((b,i)=>`<button class="bevel" data-i="${i}">${b[0]}</button>`).join('');$('#dlg').classList.add('open');
+ $('#dlgK').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('#dlg').classList.remove('open');btns[+x.dataset.i][1]?.()});$('#dlgK button').focus()}
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').classList.remove('open')});
+$('#bClose').onclick=()=>dialog('말랑 아카이브를 닫으시겠어요?<br><small>(닫아도 금방 다시 열려요 🫧)</small>',[['예',()=>{$('#bMin').click();setTimeout(showWin,900)}],['아니요']]);
+$('#startBtn').onclick=()=>dialog('<b>말랑 (@mallange)</b><br>내가 먹고 싶은 걸 만듭니다 🫧<br>댓글 남겨 주시는 분들 사랑합니다 (o^^o)<br><a href="https://www.plaitoon.com/mallange" target="_blank" rel="noopener">플레이툰 프로필 보러 가기</a><br><small>plaitoon.com/mallange</small>',[['확인']]);
+document.querySelectorAll('[data-m]').forEach(m=>m.onclick=()=>{const k=m.dataset.m;
+ if(k==='search'){if(!$('#q'))go(cur);setTimeout(()=>$('#q')?.focus(),0)}
+ else if(k==='file')dialog('게시판 열기:<br>'+BOARDS.map(b=>`· ${esc(b.file)}`).join('<br>'),BOARDS.map(b=>[b.name,()=>go(b.id)]));
+ else if(k==='edit')dialog('이 파일은 읽기 전용이에요.<br><small>글을 추가하려면 말랑에게 문의하세요.</small>',[['확인']]);
+ else dialog('<b>말랑 아카이브 도움말</b><br>· 바탕화면 아이콘이나 탭으로 게시판을 골라요.<br>· Search 메뉴로 글을 찾을 수 있어요.<br>· 글 주소를 복사해서 공유할 수 있어요.',[['확인']])});
+
+/* 시계 */
+const tick=()=>{const d=new Date();$('#clock').textContent=`${d.getHours()<12?'오전':'오후'} ${(d.getHours()%12)||12}:${String(d.getMinutes()).padStart(2,'0')}`};
+tick();setInterval(tick,15000);
+load();route();
+}
+</script>
+</body>
+</html>
