@@ -132,10 +132,11 @@ h1{font:700 clamp(32px,7vw,52px)/1.1 Galmuri14,Galmuri11,sans-serif;margin:14px 
 .card:focus-visible,.shot:focus-visible{outline:1px dotted #000;outline-offset:-6px}
 .ct{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cx{flex:none;width:18px;height:16px;display:grid;place-items:center;color:#000;font-size:12px;line-height:1}
-.cbody{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 8px;align-items:start}
+.cbody{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 8px;align-items:start}
 .thumb,.hero{display:grid;place-items:center;padding:4px}
-.thumb{width:64px;height:64px}
-.thumb span,.hero span{width:100%;height:100%;display:grid;place-items:center;background:var(--tc,#fff);font:700 28px Galmuri11;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
+.thumb{width:96px;aspect-ratio:3/4}
+.thumb img,.hero img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:inset 1px 1px var(--sh)}
+.thumb span,.hero span{width:100%;height:100%;display:grid;place-items:center;background:var(--tc,#fff);font:700 36px Galmuri11;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
 .cb{display:flex;flex-direction:column;gap:6px}
 .cl{font:15px/1.5 Galmuri11,sans-serif;color:#222;margin:0}
 .cm{display:flex;flex-wrap:wrap;gap:4px}
@@ -145,8 +146,8 @@ h1{font:700 clamp(32px,7vw,52px)/1.1 Galmuri14,Galmuri11,sans-serif;margin:14px 
 .r19{display:inline-block;font:700 12px/1.5 Galmuri11;padding:1px 6px;margin-right:4px;background:#c00;color:#fff;box-shadow:inset -1px -1px #600,inset 1px 1px #f66}
 .cst{display:flex;gap:3px;margin-top:auto;font-size:12px;color:#222}
 .cst span{padding:1px 6px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cst span:last-child{flex:none}
-.wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:10px}
-.hero{width:120px;height:120px}.hero span{font-size:52px}
+.wk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:10px}
+.hero{width:150px;aspect-ratio:3/4}.hero span{font-size:60px}
 .post h3{font-size:15px;margin:22px 0 8px;padding:3px 10px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;display:block}
 .cast{list-style:none;margin:0;padding:8px 10px;display:grid;gap:8px;background:#fff;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk)}
 .cast li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-bottom:1px dotted #aaa;padding-bottom:8px}.cast li:last-child{border:0;padding-bottom:0}
@@ -155,7 +156,7 @@ a.go{display:inline-block;color:#000;text-decoration:none;font-weight:700}
 .simg{display:block;margin:6px;background:#fff;padding:2px}
 .simg img,.noimg{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;color:#888;font-size:13px}
 .big{margin:0 0 16px;padding:3px;background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh)}.big img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000}
-@media(max-width:600px){.wk{grid-template-columns:84px minmax(0,1fr)}.hero{width:84px;height:84px}.hero span{font-size:36px}.cast li{grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){.wk{grid-template-columns:110px minmax(0,1fr)}.hero{width:110px}.hero span{font-size:44px}.cast li{grid-template-columns:1fr;gap:0}}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .ask{display:block;margin:0 0 16px;padding:3px;color:#000;text-decoration:none;max-width:560px}
 .abody{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 10px;font-size:15px}
@@ -211,7 +212,7 @@ let cur='spin',query='',work='',loaded=false;
 
 function norm(b,r){
  if(b.works){const chars=String(r.characters||'').split('\n').filter(x=>x.trim()).map(x=>{const k=x.indexOf('|');return k<0?[x.trim(),'']:[x.slice(0,k).trim(),x.slice(k+1).trim()]});
-  return {t:r.title||'',w:r.kind||'',line:r.line||'',g:r.genre||'',r:String(r.rating||'').includes('19'),c:safeColor(r.color),plat:String(r.platforms||'').split(',').map(x=>x.trim()).filter(Boolean),link:safeUrl(r.link)||'https://www.plaitoon.com/mallange',chars,d:''}}
+  return {t:r.title||'',w:r.kind||'',line:r.line||'',g:r.genre||'',r:String(r.rating||'').includes('19'),c:safeColor(r.color),plat:String(r.platforms||'').split(',').map(x=>x.trim()).filter(Boolean),link:safeUrl(r.link)||'https://www.plaitoon.com/mallange',cover:safeUrl(r.cover),chars,d:''}}
  if(b.gallery)return {t:r.title||'',w:r.work||'',d:String(r.date||'').slice(0,10).replaceAll('-','.'),img:safeUrl(r.image),note:r.note||''};
  return {t:r.question||'',w:r.work||'',d:String(r.date||'').slice(0,10).replaceAll('-','.'),a:r.answer||''};
 }
@@ -231,7 +232,7 @@ function list(){
  const body=!loaded?`<p class="empty">불러오는 중…</p>`
   :!b.posts.length?`<p class="empty">아직 올라온 글이 없어요.<br>첫 글을 기다리는 중이에요 🫧</p>`
   :!items.length?`<p class="empty">찾는 글이 없어요. 검색어를 바꿔 보세요.</p>`
-  :b.works?`<div class="grid">${items.map(({p,i})=>`<button class="card bevel" data-post="${i}"><span class="cbar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="10" fill="#fff" stroke="#000"/><path d="M4 12l-1 3 4-3" fill="#fff" stroke="#000"/><path d="M4 5h8M4 8h5" stroke="#000080"/></svg><span class="ct">${esc(p.t)}</span><span class="cx bevel" aria-hidden="true">×</span></span><span class="cbody"><span class="thumb bevel" style="--tc:${p.c}"><span>${esc([...p.t][0]||'')}</span></span><span class="cb"><span class="cl">${esc(p.line)}</span><span class="cm">${p.r?'<span class="r19">19</span>':''}${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</span></span></span><span class="cst"><span class="sunk">${esc(p.w||'작품')}</span><span class="sunk">등장인물 ${p.chars.length}명</span></span></button>`).join('')}</div>`
+  :b.works?`<div class="grid">${items.map(({p,i})=>`<button class="card bevel" data-post="${i}"><span class="cbar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="10" fill="#fff" stroke="#000"/><path d="M4 12l-1 3 4-3" fill="#fff" stroke="#000"/><path d="M4 5h8M4 8h5" stroke="#000080"/></svg><span class="ct">${esc(p.t)}</span><span class="cx bevel" aria-hidden="true">×</span></span><span class="cbody"><span class="thumb bevel" style="--tc:${p.c}">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span>${esc([...p.t][0]||'')}</span>`}</span><span class="cb"><span class="cl">${esc(p.line)}</span><span class="cm">${p.r?'<span class="r19">19</span>':''}${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</span></span></span><span class="cst"><span class="sunk">${esc(p.w||'작품')}</span><span class="sunk">등장인물 ${p.chars.length}명</span></span></button>`).join('')}</div>`
   :b.gallery?`<div class="gal">${items.map(({p,i})=>`<button class="shot bevel" data-post="${i}"><span class="cbar"><span class="ct">${esc(p.t)}</span></span><span class="simg sunk">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy">`:'<span class="noimg">이미지 없음</span>'}</span><span class="cst"><span class="sunk">${esc(p.w||'B컷')}</span><span class="sunk">${esc(p.d)}</span></span></button>`).join('')}</div>`
   :`<ul class="list">${items.map(({p,i})=>`<li><button class="row" data-post="${i}"><span class="n">Q-${num(b,i)}</span><span class="tt">${esc(p.t)}</span><span class="d">${esc(p.d)}</span>${p.w?`<span class="w"><span class="chip">${esc(p.w)}</span></span>`:''}</button></li>`).join('')}</ul>`;
  $('#panel').innerHTML=`<p style="margin:0 0 12px;color:#444">${esc(b.desc)}</p>${b.ask?`<a class="ask bevel" href="${esc(b.ask)}" target="_blank" rel="noopener"><span class="cbar"><span class="ct">스핀스핀 질문함</span><span class="cx bevel" aria-hidden="true">?</span></span><span class="abody"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#1e5bd8" stroke="#000"/><text x="17" y="24" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">?</text></svg><span>궁금한 게 있으면 로그인 없이 익명으로 질문해 주세요.</span><span class="bevel ab">질문하러 가기...</span></span></a>`:''}
@@ -249,7 +250,7 @@ function post(i){
  const b=BOARDS.find(x=>x.id===cur),p=b.posts[i];if(!p)return list();
  let head,body;
  if(b.works){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(b.name)}</p>`;
-  body=`<div class="wk"><div class="hero bevel" style="--tc:${p.c}"><span>${esc([...p.t][0]||'')}</span></div><div>
+  body=`<div class="wk"><div class="hero bevel" style="--tc:${p.c}">${p.cover?`<img src="${esc(p.cover)}" alt="${esc(p.t)} 표지">`:`<span>${esc([...p.t][0]||'')}</span>`}</div><div>
   <p class="cl" style="font-size:17px">${esc(p.line)}</p>
   <p>${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.r?'<span class="r19">19</span>':''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</p></div></div>
   ${p.chars.length?`<h3>등장인물</h3><ul class="cast">${p.chars.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
