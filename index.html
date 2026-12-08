@@ -256,7 +256,7 @@ function list(){
   :`<ul class="list">${items.map(({p,i})=>`<li><button class="row" data-post="${i}"><span class="n">Q-${num(b,i)}</span><span class="tt">${esc(p.t)}</span><span class="d">${esc(p.d)}</span>${p.w?`<span class="w"><span class="chip">${esc(p.w)}</span></span>`:''}</button></li>`).join('')}</ul>`;
  $('#panel').innerHTML=`<p style="margin:0 0 12px;color:#444">${esc(b.desc)}</p>${b.ask?`<a class="ask bevel" href="${esc(b.ask)}" target="_blank" rel="noopener"><span class="cbar"><span class="ct">스핀스핀 질문함</span><span class="cx bevel" aria-hidden="true">?</span></span><span class="abody"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#1e5bd8" stroke="#000"/><text x="17" y="24" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">?</text></svg><span>궁금한 게 있으면 로그인 없이 익명으로 질문해 주세요.</span><span class="bevel ab">질문하러 가기...</span></span></a>`:''}
  <div class="tools"><label for="q">찾기:</label><input id="q" class="sunk" type="search" placeholder="${b.works?'제목, 장르, 태그':'제목, 작품명'}" value="${esc(query)}">
- <select id="wk" class="sunk" aria-label="작품 고르기"><option value="">전체 작품</option>${works.map(w=>`<option${w===work?' selected':''}>${esc(w)}</option>`).join('')}</select>
+ <select id="wk" class="sunk" aria-label="작품 고르기"><option value="">${b.works?'전체 채팅':'전체 작품'}</option>${works.map(w=>`<option${w===work?' selected':''}>${esc(w)}</option>`).join('')}</select>
  <span class="cnt">${items.length}개</span></div>${tagHTML}${body}`;
  $('#tabs').innerHTML=tabsHTML();setTitle(b.file);
  $('#st1').textContent=`${b.name} — 글 ${b.posts.length}개`;
