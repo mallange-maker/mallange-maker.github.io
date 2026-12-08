@@ -15,6 +15,8 @@ content:
       - name: image
         label: 짤
         type: image
+        options:
+          multiple: true
       - name: work
         label: 작품명
         type: string
