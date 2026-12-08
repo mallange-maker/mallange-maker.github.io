@@ -86,6 +86,13 @@ h1{font:700 clamp(32px,7vw,52px)/1.1 Galmuri14,Galmuri11,sans-serif;margin:14px 
 .tools input,.tools select{font:16px Galmuri11,sans-serif;padding:6px 8px;border:0;background:#fff;min-height:40px}
 .tools input{flex:1 1 200px}
 .cnt{font-size:13px;color:#666;margin-left:auto}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-2px 0 14px}
+.tagbar .lb{font-size:14px;color:#444;margin-right:2px}
+.tg{border:0;cursor:pointer;font:13px/1.5 Galmuri11,sans-serif;padding:3px 9px;min-height:30px;background:var(--face);color:#000;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh)}
+.tg small{color:#666;font-size:11px;margin-left:3px}
+.tg[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi)}
+.tg[aria-pressed=true] small{color:#cfd6ff}
+.tg.clr{background:#fff;color:#a00}
 </style>
     <article class="paper sunk" id="paper">
       <header class="head">
@@ -208,11 +215,13 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const paras=t=>String(t??'').split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
 const safeUrl=u=>/^(https:\/\/|\/?images\/)/.test(String(u||''))?String(u):'';
 const safeColor=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#eeeeee';
-let cur='spin',query='',work='',loaded=false;
+let cur='spin',query='',work='',loaded=false;const tags=new Set();
 
 function norm(b,r){
  if(b.works){const chars=String(r.characters||'').split('\n').filter(x=>x.trim()).map(x=>{const k=x.indexOf('|');return k<0?[x.trim(),'']:[x.slice(0,k).trim(),x.slice(k+1).trim()]});
-  return {t:r.title||'',w:r.kind||'',line:r.line||'',g:r.genre||'',r:String(r.rating||'').includes('19'),c:safeColor(r.color),plat:String(r.platforms||'').split(',').map(x=>x.trim()).filter(Boolean),link:safeUrl(r.link)||'https://www.plaitoon.com/mallange',cover:safeUrl(r.cover),chars,d:''}}
+  const plat=String(r.platforms||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const gt=String(r.genre||'').split(/[·•,\/#]/).map(x=>x.trim()).filter(Boolean);
+  return {t:r.title||'',w:r.kind||'',line:r.line||'',g:r.genre||'',gt,tags:[...new Set([...gt,...plat])],r:String(r.rating||'').includes('19'),c:safeColor(r.color),plat,link:safeUrl(r.link)||'https://www.plaitoon.com/mallange',cover:safeUrl(r.cover),chars,d:''}}
  if(b.gallery)return {t:r.title||'',w:r.work||'',d:String(r.date||'').slice(0,10).replaceAll('-','.'),img:safeUrl(r.image),note:r.note||''};
  return {t:r.question||'',w:r.work||'',d:String(r.date||'').slice(0,10).replaceAll('-','.'),a:r.answer||''};
 }
@@ -228,17 +237,21 @@ const num=(b,i)=>String(b.posts.length-i).padStart(4,'0');
 function list(){
  const b=BOARDS.find(x=>x.id===cur);
  const works=[...new Set(b.posts.map(p=>p.w).filter(Boolean))];
- const items=b.posts.map((p,i)=>({p,i})).filter(({p})=>(!work||p.w===work)&&(!query||(p.t+p.w+(p.line||'')+(p.a||'')+(p.note||'')).toLowerCase().includes(query.toLowerCase())));
+ const items=b.posts.map((p,i)=>({p,i})).filter(({p})=>(!work||p.w===work)&&(!tags.size||(p.tags&&[...tags].every(t=>p.tags.includes(t))))&&(!query||(p.t+p.w+(p.line||'')+(p.a||'')+(p.note||'')+(p.tags||[]).join(' ')).toLowerCase().includes(query.toLowerCase())));
+ let tagHTML='';
+ if(b.works&&loaded&&b.posts.length){const cnt={};b.posts.forEach(p=>p.tags.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const all=Object.keys(cnt).filter(t=>cnt[t]<b.posts.length).sort((a,c)=>cnt[c]-cnt[a]||a.localeCompare(c,'ko'));
+  tagHTML=`<div class="tagbar" role="group" aria-label="태그로 찾기"><span class="lb">태그:</span>${all.map(t=>`<button class="tg" data-tag="${esc(t)}" aria-pressed="${tags.has(t)}">#${esc(t)}<small>${cnt[t]}</small></button>`).join('')}${tags.size?'<button class="tg clr" data-tagclr="1">✕ 태그 지우기</button>':''}</div>`}
  const body=!loaded?`<p class="empty">불러오는 중…</p>`
   :!b.posts.length?`<p class="empty">아직 올라온 글이 없어요.<br>첫 글을 기다리는 중이에요 🫧</p>`
-  :!items.length?`<p class="empty">찾는 글이 없어요. 검색어를 바꿔 보세요.</p>`
+  :!items.length?`<p class="empty">찾는 글이 없어요. 검색어나 태그를 바꿔 보세요.</p>`
   :b.works?`<div class="grid">${items.map(({p,i})=>`<button class="card bevel" data-post="${i}"><span class="cbar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="10" fill="#fff" stroke="#000"/><path d="M4 12l-1 3 4-3" fill="#fff" stroke="#000"/><path d="M4 5h8M4 8h5" stroke="#000080"/></svg><span class="ct">${esc(p.t)}</span><span class="cx bevel" aria-hidden="true">×</span></span><span class="cbody"><span class="thumb bevel" style="--tc:${p.c}">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span>${esc([...p.t][0]||'')}</span>`}</span><span class="cb"><span class="cl">${esc(p.line)}</span><span class="cm">${p.r?'<span class="r19">19</span>':''}${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</span></span></span><span class="cst"><span class="sunk">${esc(p.w||'작품')}</span><span class="sunk">등장인물 ${p.chars.length}명</span></span></button>`).join('')}</div>`
   :b.gallery?`<div class="gal">${items.map(({p,i})=>`<button class="shot bevel" data-post="${i}"><span class="cbar"><span class="ct">${esc(p.t)}</span></span><span class="simg sunk">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy">`:'<span class="noimg">이미지 없음</span>'}</span><span class="cst"><span class="sunk">${esc(p.w||'B컷')}</span><span class="sunk">${esc(p.d)}</span></span></button>`).join('')}</div>`
   :`<ul class="list">${items.map(({p,i})=>`<li><button class="row" data-post="${i}"><span class="n">Q-${num(b,i)}</span><span class="tt">${esc(p.t)}</span><span class="d">${esc(p.d)}</span>${p.w?`<span class="w"><span class="chip">${esc(p.w)}</span></span>`:''}</button></li>`).join('')}</ul>`;
  $('#panel').innerHTML=`<p style="margin:0 0 12px;color:#444">${esc(b.desc)}</p>${b.ask?`<a class="ask bevel" href="${esc(b.ask)}" target="_blank" rel="noopener"><span class="cbar"><span class="ct">스핀스핀 질문함</span><span class="cx bevel" aria-hidden="true">?</span></span><span class="abody"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#1e5bd8" stroke="#000"/><text x="17" y="24" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">?</text></svg><span>궁금한 게 있으면 로그인 없이 익명으로 질문해 주세요.</span><span class="bevel ab">질문하러 가기...</span></span></a>`:''}
- <div class="tools"><label for="q">찾기:</label><input id="q" class="sunk" type="search" placeholder="제목, 작품명" value="${esc(query)}">
+ <div class="tools"><label for="q">찾기:</label><input id="q" class="sunk" type="search" placeholder="${b.works?'제목, 장르, 태그':'제목, 작품명'}" value="${esc(query)}">
  <select id="wk" class="sunk" aria-label="작품 고르기"><option value="">전체 작품</option>${works.map(w=>`<option${w===work?' selected':''}>${esc(w)}</option>`).join('')}</select>
- <span class="cnt">${items.length}개</span></div>${body}`;
+ <span class="cnt">${items.length}개</span></div>${tagHTML}${body}`;
  $('#tabs').innerHTML=tabsHTML();setTitle(b.file);
  $('#st1').textContent=`${b.name} — 글 ${b.posts.length}개`;
  document.querySelectorAll('.ico').forEach(e=>e.classList.toggle('on',e.dataset.go===cur));
@@ -252,7 +265,7 @@ function post(i){
  if(b.works){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(b.name)}</p>`;
   body=`<div class="wk"><div class="hero bevel" style="--tc:${p.c}">${p.cover?`<img src="${esc(p.cover)}" alt="${esc(p.t)} 표지">`:`<span>${esc([...p.t][0]||'')}</span>`}</div><div>
   <p class="cl" style="font-size:17px">${esc(p.line)}</p>
-  <p>${p.g?`<span class="chip">${esc(p.g)}</span>`:''}${p.r?'<span class="r19">19</span>':''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</p></div></div>
+  <p>${p.gt.map(t=>`<button class="tg" data-tag="${esc(t)}" style="margin:0 4px 4px 0">#${esc(t)}</button>`).join('')}${p.r?'<span class="r19">19</span>':''}${p.plat.map(x=>`<span class="pl">${esc(x)}</span>`).join('')}</p></div></div>
   ${p.chars.length?`<h3>등장인물</h3><ul class="cast">${p.chars.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
   <p style="margin-top:22px"><a class="back bevel go" href="${esc(p.link)}" target="_blank" rel="noopener">플레이툰에서 대화하기 ↗</a></p>`}
  else if(b.gallery){head=`<h2>${esc(p.t)}</h2><p class="meta">${p.w?`<span class="chip">${esc(p.w)}</span>`:''}${esc(p.d)}</p>`;
@@ -261,7 +274,7 @@ function post(i){
   body=`<div class="body">${paras(p.a)}</div>`}
  $('#panel').innerHTML=`<button class="back bevel" id="back">← 목록으로</button>
  <div class="post">${head}${body}</div>
- <div class="acts"><button class="back bevel" id="prev"${i>=b.posts.length-1?' disabled':''}>◀ 이전 글</button><button class="back bevel" id="next"${i<=0?' disabled':''}>다음 글 ▶</button>${b.gallery?'':'<button class="back bevel" id="cp">텍스트 복사</button>'}</div>`;
+ <div class="acts"><button class="back bevel" id="prev"${i>=b.posts.length-1?' disabled':''}>◀ 이전 글</button><button class="back bevel" id="next"${i<=0?' disabled':''}>다음 글 ▶</button>${b.gallery||b.works?'':'<button class="back bevel" id="cp">텍스트 복사</button>'}</div>`;
  setTitle(`${b.file.replace('.TXT','')}_${num(b,i)}.TXT`);
  $('#back').onclick=()=>go(cur);$('#prev').onclick=()=>go(`${cur}-${i+1}`);$('#next').onclick=()=>go(`${cur}-${i-1}`);
  const cp=$('#cp');if(cp)cp.onclick=async()=>{const t=$('.post').innerText;try{await navigator.clipboard.writeText(t);$('#st1').textContent='클립보드에 복사했어요.'}catch(e){$('#st1').textContent='복사가 막혀 있어요. 직접 드래그해서 복사해 주세요.'}};
@@ -271,10 +284,11 @@ function post(i){
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 function route(){
  const h=location.hash.slice(1),m=h.match(/^(spin|bcut|chat)(?:-(\d+))?$/);
- const nb=m?m[1]:'spin';if(nb!==cur){cur=nb;query='';work=''}
+ const nb=m?m[1]:'spin';if(nb!==cur){cur=nb;query='';work='';tags.clear()}
  m&&m[2]!==undefined?post(+m[2]):list();
 }
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){showWin();go(g.dataset.go);return}const p=e.target.closest('[data-post]');if(p)go(`${cur}-${p.dataset.post}`)});
+document.addEventListener('click',e=>{const tg=e.target.closest('[data-tag],[data-tagclr]');if(tg){const t=tg.dataset.tag;if(t===undefined)tags.clear();else if(location.hash.slice(1)!==cur){tags.clear();tags.add(t)}else tags.has(t)?tags.delete(t):tags.add(t);go(cur);return}
+ const g=e.target.closest('[data-go]');if(g){showWin();go(g.dataset.go);return}const p=e.target.closest('[data-post]');if(p)go(`${cur}-${p.dataset.post}`)});
 addEventListener('hashchange',route);
 
 /* 창 버튼 */
@@ -294,7 +308,7 @@ document.querySelectorAll('[data-m]').forEach(m=>m.onclick=()=>{const k=m.datase
  if(k==='search'){if(!$('#q'))go(cur);setTimeout(()=>$('#q')?.focus(),0)}
  else if(k==='file')dialog('게시판 열기:<br>'+BOARDS.map(b=>`· ${esc(b.file)}`).join('<br>'),BOARDS.map(b=>[b.name,()=>go(b.id)]));
  else if(k==='edit')dialog('이 파일은 읽기 전용이에요.<br><small>글을 추가하려면 말랑에게 문의하세요.</small>',[['확인']]);
- else dialog('<b>말랑 아카이브 도움말</b><br>· 바탕화면 아이콘이나 탭으로 게시판을 골라요.<br>· Search 메뉴로 글을 찾을 수 있어요.<br>· 글 주소를 복사해서 공유할 수 있어요.',[['확인']])});
+ else dialog('<b>말랑 아카이브 도움말</b><br>· 바탕화면 아이콘이나 탭으로 게시판을 골라요.<br>· Search 메뉴로 글을 찾을 수 있어요.<br>· 채팅 모음에선 #태그를 눌러 장르별로 모아 볼 수 있어요.<br>· 글 주소를 복사해서 공유할 수 있어요.',[['확인']])});
 
 /* 시계 */
 const tick=()=>{const d=new Date();$('#clock').textContent=`${d.getHours()<12?'오전':'오후'} ${(d.getHours()%12)||12}:${String(d.getMinutes()).padStart(2,'0')}`};
