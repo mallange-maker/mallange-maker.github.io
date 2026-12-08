@@ -21,7 +21,7 @@
     "color": "#e8dcc4",
     "platforms": "플레이툰",
     "link": "https://www.plaitoon.com/ko/share/character/f5c37652-09bb-4b42-8212-a4a45e4c16c3",
-    "characters": "강태산 | 32 · 건설 현장 기술자, 187cm. 몸 약한 당신을 \"내가 책임진다\"며 데려온 결혼 2년 차 남편.\n말한 적은 없지만 당신을 닮은 아이를 원하는 남자."
+    "characters": "강태산 | 32 · 건설 현장 기술자, 187cm. 몸 약한 당신을 \"내가 책임진다\"며 데려온 결혼 2년 차 남편. 말한 적은 없지만 당신을 닮은 아이를 원하는 남자."
   },
   {
     "title": "히어로 뒤처리 D반",
@@ -298,5 +298,17 @@
     "platforms": "플레이툰",
     "link": "https://www.plaitoon.com/ko/share/character/08da6fac-6528-4358-9800-5b68b8d83873",
     "characters": "에반 밴스 | 26세 · 191cm. Evan Vance. 버지니아 주 알링턴 출신. 대대로 우수한 가이드를 배출해온 군인 집안의 장남. 스물여섯에 소령. 초등학교 입학 전부터 가이딩 훈련을 받은 인재. 한국으로 차출된 이유는 아무도 모른다. "
+  },
+  {
+    "title": "한우주",
+    "cover": "/images/한우주 표지.png",
+    "kind": "한우주 개인봇",
+    "line": "6년차 5인조 보이그룹 ASHED의 비주얼 센터인 한우주, 유저는 오래된 팬으로서 정말 후원을 하고 싶었을 뿐이었는데 스폰서(?)가 되어 버렸다!",
+    "genre": "아이돌 · 혐관",
+    "rating": "19",
+    "color": "#fff3b0",
+    "platforms": "플레이툰",
+    "link": "https://www.plaitoon.com/ko/share/character/047d6a77-3782-46a1-ab97-ccf04b72e814",
+    "characters": "한우주 | 26 · 활동명 우주. ASHED 비주얼 센터. , 186cm. 6년간 개인 스케줄은 세 번뿐이었다. 실력도, 얼굴도 되는데 회사가 못 밀어줬다. 자기가 어떻게 소비되는지 아는 찌들어버린(...) 아이돌."
   }
 ]
