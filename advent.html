@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 OOC 어드벤트 캘린더</title>
+<meta name="claude:search" content="12월 한 달 동안 하루에 하나씩 열리는 AI 캐릭터 챗용 OOC(외전 에피소드 지시문) 어드벤트 캘린더. 날짜가 된 칸을 눌러 열면 첫눈, 크리스마스, 미래의 아이 IF, 제야의 종 같은 겨울 테마 OOC 문구가 나오고 복사할 수 있다. 짙은 초록 바탕에 크림색 문 31칸이 놓인 크리스마스 달력 모양.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#173d2c,#0d2219);--bg2:light-dark(#1f4c38,#133024);--door:light-dark(#f6efe2,#efe6d4);--ink:#f6efe2;--dk:#2a1d14;--red:#c8243b;--gold:#e3b74f;--mute:light-dark(#b9cfc2,#93ae9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;min-height:100vh;word-break:keep-all}
+h1,h2,.num{font-family:'Gowun Batang',serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:40px 20px 8px;text-align:center;position:relative}
+header h1{font-size:clamp(32px,7vw,48px);line-height:1.1;margin:0;font-weight:700}
+header p{margin:12px auto 0;max-width:34em;color:var(--mute);font-size:15px}
+.today{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:99px;background:var(--red);color:#fff;font-size:14px}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 30%,#fff8 50%,transparent 51%),radial-gradient(3px 3px at 80% 20%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 55% 70%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 30% 85%,#fff5 50%,transparent 51%),radial-gradient(3px 3px at 92% 75%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 5% 65%,#fff6 50%,transparent 51%)}
+</style>
+<header>
+<div class="snow"></div>
+<h1>12월 OOC 어드벤트 캘린더</h1>
+<p>하루에 한 칸씩 열려요. 오늘까지의 칸은 언제든 다시 열 수 있고, 연 문구는 복사해서 채팅에 그대로 붙여넣으면 돼요.</p>
+<div class="today" id="today">오늘의 칸을 확인하는 중</div>
+</header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:24px 16px 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,92px),1fr));gap:10px}
+.door{position:relative;aspect-ratio:1/1.08;border:0;border-radius:14px;background:var(--door);color:var(--dk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 #0003;transition:transform .15s}
+.door:hover:not(:disabled){transform:translateY(-3px)}
+.door .num{font-size:28px;font-weight:700;line-height:1}
+.door .em{font-size:22px;line-height:1.2}
+.door .lb{font-size:12px;color:#6b5a47;text-align:center;padding:0 6px;line-height:1.3}
+.door.big{background:var(--red);color:#fff}.door.big .lb{color:#ffe3e3}
+.door.open{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}.door.open .lb{color:var(--mute)}
+.door.today-d{box-shadow:0 0 0 3px var(--gold),0 3px 0 #0003}
+.door:disabled{background:#ffffff14;color:#ffffff66;cursor:not-allowed;box-shadow:none}
+.door:disabled .lb{color:#ffffff55}
+.note{margin-top:22px;font-size:14px;color:var(--mute);text-align:center}
+</style>
+<main>
+<div class="grid" id="grid"></div>
+<p class="note">현대 배경 기준으로 썼어요. 판타지나 사극 세계관이라면 AI가 그 세계에 맞게 바꿔서 진행해요.</p>
+</main>
+
+<style>
+dialog{border:0;padding:0;border-radius:20px;max-width:min(560px,92vw);width:100%;background:var(--door);color:var(--dk)}
+dialog::backdrop{background:#0009}
+.dh{background:var(--red);color:#fff;padding:20px 22px 16px}
+.dh .d{font-size:14px;opacity:.85}
+.dh h2{margin:4px 0 0;font-size:26px;line-height:1.2}
+.db{padding:18px 22px 22px}
+.ooc{white-space:pre-wrap;background:#fff;border:1px solid #e2d6c1;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.75;max-height:50vh;overflow:auto}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.acts button{min-height:44px;padding:0 18px;border-radius:12px;border:0;font-size:16px}
+.cp{background:#173d2c;color:#fff;flex:1}
+.cl{background:#e9ddc8;color:var(--dk)}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dh"><div class="d" id="dd"></div><h2 id="dt"></h2></div>
+<div class="db">
+<div class="ooc" id="dx"></div>
+<div class="acts"><button class="cp" id="copy">OOC 복사하기</button><button class="cl" id="close">닫기</button></div>
+</div>
+</dialog>
+
+<script>
+{
+const D=[
+['🗓️','올해의 마지막 장','올해의 마지막 달이 시작됐다. NPC는 우연히 PC의 수첩이나 메모장에 적힌 \'올해 안에 꼭 하고 싶은 것\' 목록을 보게 된다. 대부분은 사소한 것들이지만, 맨 아래 지워질 듯 흐리게 적힌 마지막 한 줄은 NPC와 관련된 것이다. NPC는 그것을 모른 척할지, 직접 이뤄 줄지 고민한다.'],
+['❄️','첫눈 오는 날','올겨울 첫눈이 내린다. 오래전 \'첫눈 오면 만나자\'는 말을 지나가듯 주고받았던 PC와 NPC는 지금 서로 다른 곳에 있다. 창밖으로 눈이 쏟아지는 순간, 둘 중 누가 먼저 연락하는지, 혹은 연락 없이 그 자리로 향하는지에 따라 이야기가 달라진다.'],
+['🧣','엉망인 목도리','PC는 NPC에게 주려고 몰래 손뜨개 목도리를 뜨고 있지만, 코는 빠지고 길이는 들쭉날쭉해 도저히 선물할 수 없는 상태다. 그런데 NPC가 PC의 가방이나 방에서 그 뜨다 만 목도리를 먼저 발견해 버린다.'],
+['🔄','몸이 바뀐 아침','첫눈이 내린 다음 날 아침, PC와 NPC는 서로의 몸으로 눈을 뜬다. 하필 오늘은 둘 다 빠질 수 없는 중요한 일정이 있다. 서로가 서로인 척하며 하루를 버텨야 하는 동안, 평소엔 몰랐던 상대의 일상과 상대가 PC/NPC를 어떻게 생각하는지가 하나씩 드러난다.'],
+['🤧','괜찮다는 거짓말','NPC가 지독한 겨울 감기에 걸렸다. 끝까지 아무렇지 않은 척 버티던 NPC는 결국 PC 앞에서 열에 들떠 비틀거린다. 간호받는 걸 질색하던 NPC가, 열 때문인지 평소엔 절대 하지 않던 말과 행동을 하기 시작한다.'],
+['🎁','비밀 마니또','연말을 맞아 주변에서 마니또 게임을 한다. NPC가 뽑은 쪽지에는 PC의 이름이 적혀 있다. PC는 누가 자신의 마니또인지 모른다. NPC는 정체를 들키지 않으려 애쓰며 몰래 PC를 챙기지만, 점점 티가 나기 시작한다.'],
+['🏔️','폭설에 갇힌 밤','기록적인 폭설로 길이 끊겨 PC와 NPC는 둘만 한 공간에 고립된다. 난방은 시원찮고, 담요는 하나, 휴대폰 배터리도 얼마 남지 않았다. 아침까지 함께 버텨야 하는 긴 밤이 시작된다.'],
+['👶','미래에서 온 아이','트리를 꾸미던 PC와 NPC 앞에 처음 보는 어린아이가 나타나 둘을 엄마, 아빠라고 부르며 매달린다. 아이는 자신이 미래에서 왔으며, 크리스마스가 지나면 돌아가야 한다고 말한다. 아이의 얼굴엔 묘하게 둘의 얼굴이 섞여 있다. 아이가 말하는 미래의 둘의 모습은 지금과 전혀 딴판이다.'],
+['📱','바뀐 휴대폰','똑같은 기종의 휴대폰이 바뀌는 바람에, PC와 NPC는 하루 동안 서로의 휴대폰을 들고 다니게 된다. 잠금은 풀려 있고, 알림은 계속 울린다. 그리고 상대의 검색 기록에서 \'크리스마스 선물 추천\', \'애인이 좋아하는 것\' 같은 흔적을 보게 된다.'],
+['🍷','공식 데뷔','NPC가 속한 직장이나 모임의 송년회에 PC가 연인으로서 처음 공식적으로 등장한다. 주변 사람들은 둘이 어떻게 만났는지, 누가 먼저 좋아했는지 질문을 퍼붓고, 둘의 대답은 미묘하게 엇갈린다.'],
+['🎅','산타 알바','PC는 우연히 산타나 루돌프 탈을 쓰고 아르바이트 중인 NPC를 목격한다. NPC는 절대 들키고 싶지 않았던 모습을 하필 PC에게 들켜 버렸다. 탈을 벗을 수도 없는 상황에서 둘의 대화가 시작된다.'],
+['⛸️','빙판 위에서','둘은 야외 스케이트장에 간다. 한쪽은 스케이트를 전혀 못 타고, 다른 한쪽은 능숙하다. 능숙한 쪽은 손을 잡아 주는 척하다가 장난으로 슬쩍 놓아 버리고, 비틀거리는 상대를 보며 웃는다. 결국 둘은 함께 넘어진다.'],
+['🌨️','눈이 그치면','IF 에피소드. 함박눈이 내리는 밤, NPC는 이유를 알 수 없이 한 가지 사실을 깨닫는다. 이 눈이 그치는 순간, PC의 기억 속에서 NPC에 대한 모든 것이 지워진다는 것을. 막을 방법은 없고, PC는 아무것도 모른 채 NPC 곁에서 눈을 구경하고 있다. 남은 시간은 눈이 그칠 때까지. NPC는 그 시간 동안 PC에게 무엇을 말하고, 무엇을 남기려 하는지. 해당 장면을 3000자 이상 출력. 후일담으로, 눈이 그친 다음 날 아침 NPC를 기억하지 못하는 PC가 NPC가 남긴 무언가를 발견하고 이유도 모른 채 멈춰 서는 장면까지 이어 간다.'],
+['🏠','가족에게 인사','연말 가족 모임에 NPC가 PC를 처음으로 데려가 소개하게 된다. 가족들은 생각보다 훨씬 반갑게, 혹은 훨씬 깐깐하게 PC를 맞이한다. NPC의 어린 시절 앨범과 흑역사가 하나둘 공개되기 시작한다.'],
+['✨','빛 축제의 인파','겨울 빛 축제가 열린 거리. 사람이 너무 많아 PC와 NPC는 인파 속에서 서로를 놓친다. 전화도 잘 터지지 않는 상황. 둘 중 하나가 필사적으로 상대를 찾아 헤매고, 마침내 불빛 아래서 다시 마주친다.'],
+['🕯️','정전된 겨울밤','눈보라가 치는 밤, 갑자기 정전이 된다. 촛불 하나만 켜진 방에서 PC와 NPC는 할 일 없이 마주 앉는다. 어둠 속에서는 평소보다 솔직한 이야기가 오가기 쉽다.'],
+['📸','연말 커플 사진','한 해를 기념해 둘은 사진관에서 함께 사진을 찍기로 한다. 사진 기사는 점점 더 민망한 포즈를 요구하고, 한쪽은 질색하며 버티고 다른 한쪽은 은근히 즐긴다.'],
+['🧦','커플템 대소동','NPC가 크리스마스 커플 잠옷이나 커플 니트를 잔뜩 사 왔다. 루돌프 뿔 머리띠까지 세트다. 입기 싫은 쪽과 꼭 입히고 싶은 쪽의 끈질긴 협상이 시작된다. 누가 어느 쪽인지는 캐릭터에 어울리게 정한다.'],
+['🎁','크리스마스 선물','둘은 서로 몰래 선물을 준비했다. 그런데 막상 열어 보니, 둘 다 상대를 위해 자기가 아끼던 무언가를 포기하고 산 선물이라 정작 그 선물을 쓸 수 없게 되어 버렸다. 서로가 서로를 위해 무엇을 내려놓았는지 알게 된다.'],
+['🍽️','이브 데이트 대참사','NPC가 몇 달 전부터 예약해 둔 크리스마스이브 레스토랑이 날짜 착오로 취소되어 버렸다. 거리는 어딜 가나 만석. NPC는 완벽하게 준비한 계획이 무너져 당황하고, 둘은 계획에 없던 이브를 보내게 된다.'],
+['🥣','동지 팥죽','1년 중 밤이 가장 긴 동짓날. 누군가 끓여 온 팥죽 앞에서 \'나이만큼 새알을 먹어야 한다\'는 말이 나온다. 가장 긴 밤, 둘은 오래 이야기를 나눈다. 평소에는 하지 않던 옛날이야기까지.'],
+['📮','산타에게 쓴 편지','PC는 우연히 NPC가 어린 시절 산타에게 썼던 편지를 발견한다. 서툰 글씨로 적힌 어린 NPC의 소원. 그 소원이 지금의 NPC를 조금 다르게 보이게 만든다. NPC는 그 편지를 들킨 것을 알고 당황한다.'],
+['🔁','끝나지 않는 이브','크리스마스이브 하루가 끝없이 반복된다. 이 사실을 기억하는 것은 PC 혹은 NPC 한 사람뿐이다. 무엇을 해도 자정이 되면 같은 아침으로 돌아간다. 루프를 끝내는 조건은 단 하나, 오늘 안에 상대에게 하지 못한 말을 하는 것이다.'],
+['🌟','크리스마스이브','크리스마스이브 밤. NPC는 오래 준비해 온 말이나 선물을 오늘 꺼내려 한다. 그런데 타이밍을 잡을 때마다 전화가 오거나, 누가 끼어들거나, 일이 꼬인다. PC는 NPC가 오늘따라 왜 이렇게 안절부절못하는지 궁금해한다.'],
+['🧸','몇 년 후의 크리스마스','IF 에피소드. 몇 년 후, PC와 NPC는 함께 가정을 꾸렸고 둘 사이에는 아이가 있다. 올해 아이는 산타의 정체를 의심하기 시작했다. 아이의 꿈을 지키기 위해 둘은 산타 분장과 한밤중 선물 배달 작전을 세우지만, 계획은 처음부터 삐걱거린다. 아이의 성격과 외모는 두 사람을 고루 닮게 한다.'],
+['🏫','첫사랑의 등장','연말 동창회 혹은 우연한 자리에서 PC나 NPC의 첫사랑이 등장한다. 첫사랑은 아직 미련이 남은 듯 다가오고, 다른 한쪽은 그 모습을 지켜본다. 질투인지 아닌지 모를 감정이 그날 밤 내내 이어진다.'],
+['🏆','둘만의 시상식','연말을 맞아 PC와 NPC는 단둘이 \'올해의 시상식\'을 열기로 한다. 시상자도 수상자도 심사위원도 둘뿐. 서로에게 \'올해 가장 설렜던 순간상\', \'올해의 흑역사상\', \'가장 많이 삐진 사람상\' 같은 부문을 즉석에서 만들어 수여한다. 트로피는 집에 있는 아무 물건, 수상 소감은 진지하게. 마지막 대상 부문만큼은 장난 없이 진심으로 발표한다.'],
+['📮','미래에서 온 연하장','12월 28일, NPC 앞으로 연하장 한 통이 도착한다. 발신인은 10년 뒤의 NPC 자신, 발신 날짜는 10년 후의 오늘. 편지에는 앞으로 PC와 함께하게 될 시간들, 그리고 \'그때 꼭 했어야 했는데 끝내 하지 못한 말\' 하나가 적혀 있다. 먼저 연하장 전문을 10년 뒤 NPC의 말투로 출력한다. 이어서 편지를 읽은 NPC가 오늘 PC에게 어떤 말과 행동을 하는지 장면으로 이어 간다.'],
+['🧾','올해의 결산','한 해를 마무리하며 둘은 \'올해 고마웠던 것 하나, 미안했던 것 하나\'를 번갈아 말하는 게임을 한다. 장난처럼 시작했지만, 마지막 차례에서 한쪽이 생각보다 진지한 대답을 꺼낸다.'],
+['📖','NPC의 1년','올해의 끝자락, NPC의 1인칭 독백으로 PC와 함께 보낸 1년을 돌아본다. 처음 만난 장면부터 지금까지, 그때그때 NPC가 차마 입 밖으로 내지 못했던 속마음을 계절 순서대로 고백하듯 풀어낸다. 2000자 이상 출력. 마지막 문단은 내년의 PC에게 남기는 한 문장으로 끝맺는다. 독백이 끝나면, 아무것도 모르는 PC가 NPC를 부르는 장면으로 돌아온다.'],
+['🔔','제야의 종','한 해의 마지막 밤. 카운트다운이 시작된다. 열, 아홉, 여덟. 새해가 되는 0시 정각, PC의 곁에 있는 것은 NPC다. 종소리가 울리는 순간, 둘 중 하나가 새해 첫 마디를 꺼낸다.']
+];
+const fmt=n=>`*[OOC: 이전 에피소드 종료. 새 외전 에피소드. 12월 ${n}일. ${D[n-1][2]} 현재 PC와 NPC의 관계와 세계관에 맞게 자연스럽게 각색하여 진행한다.]*`;
+const ks=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+const [Y,M,DD]=ks;
+let PREV=location.hash==='#preview';
+const open=n=>PREV||Y>2026||(Y===2026&&M===12&&DD>=n);
+const isToday=n=>Y===2026&&M===12&&DD===n;
+const KEY='ooc-advent-2026';
+let seen=[];try{seen=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
+const grid=document.getElementById('grid');
+function draw(){
+ grid.innerHTML=D.map((d,i)=>{const n=i+1,o=open(n),s=seen.includes(n);
+  const cls=['door',(n===24||n===25||n===31)&&!s?'big':'',s?'open':'',isToday(n)&&!s?'today-d':''].join(' ');
+  const inner=!o?`<span class="num">${n}</span><span class="lb">🔒 ${12}월 ${n}일</span>`:s?`<span class="em">${d[0]}</span><span class="num" style="font-size:18px">${n}</span><span class="lb">${d[1]}</span>`:`<span class="num">${n}</span><span class="lb">${isToday(n)?'오늘의 칸':'열어 보기'}</span>`;
+  return `<button class="${cls}" data-n="${n}" ${o?'':'disabled'} aria-label="12월 ${n}일${o?'':' (잠김)'}">${inner}</button>`}).join('');
+}
+draw();
+const t=document.getElementById('today');
+if(Y===2026&&M===12)t.textContent=`오늘은 12월 ${DD}일 · ${Math.min(DD,31)}칸 열림`;
+else if(Y>2026)t.textContent='모든 칸이 열렸어요';
+else t.textContent='12월 1일부터 열려요';
+const setT=()=>{if(PREV)t.textContent='👀 미리보기 모드 · 31칸 전부 열림';};setT();
+addEventListener('hashchange',()=>{PREV=location.hash==='#preview';if(!PREV)location.reload();setT();draw();});
+const dlg=document.getElementById('dlg');let cur=0;
+grid.addEventListener('click',e=>{const b=e.target.closest('.door');if(!b||b.disabled)return;
+ cur=+b.dataset.n;const d=D[cur-1];
+ document.getElementById('dd').textContent=`12월 ${cur}일 ${d[0]}`;
+ document.getElementById('dt').textContent=d[1];
+ document.getElementById('dx').textContent=fmt(cur);
+ document.getElementById('copy').textContent='OOC 복사하기';
+ if(!seen.includes(cur)){seen.push(cur);save();}
+ dlg.showModal();});
+document.getElementById('close').addEventListener('click',()=>{dlg.close();draw();});
+dlg.addEventListener('close',draw);
+{const k=Date.now()+9*3600e3,ms=86400e3-(k%86400e3)+1500;if(ms<2147483647)setTimeout(()=>location.reload(),ms);}
+
+document.getElementById('copy').addEventListener('click',async()=>{
+ const txt=fmt(cur),b=document.getElementById('copy');
+ try{await navigator.clipboard.writeText(txt);b.textContent='복사했어요!';}
+ catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('dx'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됐어요, 길게 눌러 복사하세요';}
+});
+}
+</script>
+</body>
+</html>
